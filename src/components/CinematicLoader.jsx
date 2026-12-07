@@ -8,10 +8,21 @@ const CinematicLoader = () => {
 
   useEffect(() => {
     if (!showLoader) return;
+
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
     const timer = setTimeout(() => {
       setShowLoader(false);
     }, 2500); // 2.5 seconds duration before cinematic exit
-    return () => clearTimeout(timer);
+
+    return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+    };
   }, [showLoader, setShowLoader]);
 
   return (
