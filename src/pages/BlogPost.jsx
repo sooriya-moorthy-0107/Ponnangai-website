@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowLeft, ArrowRight, Clock, MessageSquare, HelpCircle, Package } from 'lucide-react';
+import { ArrowLeft, ArrowRight, MessageSquare, HelpCircle, Package } from 'lucide-react';
 import { blogPosts } from '../data/blogPosts';
 import NotFound from './NotFound';
 import './Blog.css';
@@ -78,10 +78,6 @@ const BlogPost = () => {
         <header className="blog-article-header">
           <div className="blog-card-meta font-mono">
             <span className="badge-orange">{post.category}</span>
-            <span className="blog-read-time">
-              <Clock size={14} />
-              {post.readTime}
-            </span>
           </div>
 
           <h1>{post.title}</h1>

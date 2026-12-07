@@ -5,17 +5,16 @@ import { motion } from 'framer-motion';
 import {
   BookOpen,
   ArrowRight,
-  Clock,
   Sparkles,
   MessageSquare,
   Search,
-  ChevronLeft,
-  ChevronRight,
+  ChevronDown,
 } from 'lucide-react';
 import { blogPosts } from '../data/blogPosts';
 import './Blog.css';
 
-const POSTS_PER_PAGE = 12;
+const INITIAL_POSTS = 6; // 2 rows of 3 cards
+const LOAD_MORE_STEP = 6; // +2 rows per click
 
 const categories = [
   'All',
@@ -34,7 +33,7 @@ const categories = [
 const Blog = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [currentPage, setCurrentPage] = useState(1);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_POSTS);
 
   const filteredPosts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -50,26 +49,17 @@ const Blog = () => {
     });
   }, [selectedCategory, searchQuery]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / POSTS_PER_PAGE));
-  const safePage = Math.min(currentPage, totalPages);
-  const paginatedPosts = filteredPosts.slice(
-    (safePage - 1) * POSTS_PER_PAGE,
-    safePage * POSTS_PER_PAGE
-  );
+  const visiblePosts = filteredPosts.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredPosts.length;
 
   const handleCategoryChange = (cat) => {
     setSelectedCategory(cat);
-    setCurrentPage(1);
+    setVisibleCount(INITIAL_POSTS);
   };
 
   const handleSearchChange = (e) => {
     setSearchQuery(e.target.value);
-    setCurrentPage(1);
-  };
-
-  const handlePageChange = (page) => {
-    setCurrentPage(page);
-    window.scrollTo({ top: 240, behavior: 'smooth' });
+    setVisibleCount(INITIAL_POSTS);
   };
 
   return (
@@ -148,14 +138,14 @@ const Blog = () => {
           </div>
 
           <p className="blog-results-count font-mono">
-            Showing {paginatedPosts.length} of {filteredPosts.length} guides
+            Showing {visiblePosts.length} of {filteredPosts.length} guides
           </p>
         </div>
       </section>
 
       {/* Articles Grid */}
       <section className="container blog-grid-section">
-        {paginatedPosts.length === 0 ? (
+        {visiblePosts.length === 0 ? (
           <div className="blog-empty-state glass-panel">
             <p>No guides matched &ldquo;{searchQuery}&rdquo;. Try another keyword or reset filters.</p>
             <button
@@ -164,7 +154,7 @@ const Blog = () => {
               onClick={() => {
                 setSearchQuery('');
                 setSelectedCategory('All');
-                setCurrentPage(1);
+                setVisibleCount(INITIAL_POSTS);
               }}
             >
               Show All {blogPosts.length} Guides
@@ -172,13 +162,13 @@ const Blog = () => {
           </div>
         ) : (
           <div className="blog-grid">
-            {paginatedPosts.map((post, idx) => (
+            {visiblePosts.map((post, idx) => (
               <motion.article
                 key={post.slug}
                 className="blog-card glass-panel shine-sweep"
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: Math.min(idx * 0.04, 0.28) }}
+                transition={{ delay: Math.min((idx % LOAD_MORE_STEP) * 0.05, 0.25) }}
                 whileHover={{ y: -6 }}
               >
                 <Link to={`/blog/${post.slug}`} className="blog-card-media">
@@ -188,10 +178,6 @@ const Blog = () => {
                 <div className="blog-card-body">
                   <div className="blog-card-meta font-mono">
                     <span className="badge-blue">{post.category}</span>
-                    <span className="blog-read-time">
-                      <Clock size={14} />
-                      {post.readTime}
-                    </span>
                   </div>
 
                   <h2>
@@ -209,43 +195,18 @@ const Blog = () => {
           </div>
         )}
 
-        {/* Pagination */}
-        {totalPages > 1 && (
-          <nav className="blog-pagination" aria-label="Blog pagination">
+        {/* Load More Button */}
+        {hasMore && (
+          <div className="blog-load-more-wrap">
             <button
               type="button"
-              className="page-btn font-mono"
-              disabled={safePage === 1}
-              onClick={() => handlePageChange(safePage - 1)}
+              className="btn btn-outline-orange blog-load-more-btn"
+              onClick={() => setVisibleCount((prev) => prev + LOAD_MORE_STEP)}
             >
-              <ChevronLeft size={16} />
-              <span>Prev</span>
+              <span>Load More Guides ({filteredPosts.length - visiblePosts.length} remaining)</span>
+              <ChevronDown size={18} />
             </button>
-
-            <div className="page-numbers">
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                <button
-                  key={page}
-                  type="button"
-                  className={`page-num font-mono ${page === safePage ? 'active' : ''}`}
-                  onClick={() => handlePageChange(page)}
-                  aria-current={page === safePage ? 'page' : undefined}
-                >
-                  {page}
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="page-btn font-mono"
-              disabled={safePage === totalPages}
-              onClick={() => handlePageChange(safePage + 1)}
-            >
-              <span>Next</span>
-              <ChevronRight size={16} />
-            </button>
-          </nav>
+          </div>
         )}
       </section>
 
