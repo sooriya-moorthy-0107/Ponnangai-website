@@ -12,138 +12,138 @@ const productsData = [
     id: 1,
     name: 'Cloth Wash',
     category: 'Fabric Care',
-    image: '/assets/products/S_Clothwash.png',
+    image: '/assets/products/S_Clothwash.webp',
     description: 'Advanced liquid formula engineered for deep stain removal while keeping fabric fibers soft and vibrant.',
     variants: [
-      { src: '/assets/products/S_Clothwash.png', label: 'Standard Bottle' },
-      { src: '/assets/products/5L_Clothwash.png', label: '5L Bulk Can' },
-      { src: '/assets/products/WOS_Clothwash.png', label: 'Refill Pack' },
-      { src: '/assets/products/C_Clothwash.png', label: 'Value Combo Pack' }
+      { src: '/assets/products/S_Clothwash.webp', label: 'Standard Bottle' },
+      { src: '/assets/products/5L_Clothwash.webp', label: '5L Bulk Can' },
+      { src: '/assets/products/WOS_Clothwash.webp', label: 'Refill Pack' },
+      { src: '/assets/products/C_Clothwash.webp', label: 'Value Combo Pack' }
     ]
   },
   {
     id: 2,
     name: 'Comfort Blue (Ocean Fresh)',
     category: 'Fabric Care',
-    image: '/assets/products/S_Comfort_blue.png',
+    image: '/assets/products/S_Comfort_blue.webp',
     description: 'Premium fabric conditioner that unlocks morning ocean freshness and eliminates static cling.',
     variants: [
-      { src: '/assets/products/S_Comfort_blue.png', label: 'Standard Bottle' },
-      { src: '/assets/products/5L_Comfort_blue.png', label: '5L Bulk Can' },
-      { src: '/assets/products/WOS_Comfort_blue.png', label: 'Refill Pack' },
-      { src: '/assets/products/C_Comfort_blue.png', label: 'Value Combo Pack' }
+      { src: '/assets/products/S_Comfort_blue.webp', label: 'Standard Bottle' },
+      { src: '/assets/products/5L_Comfort_blue.webp', label: '5L Bulk Can' },
+      { src: '/assets/products/WOS_Comfort_blue.webp', label: 'Refill Pack' },
+      { src: '/assets/products/C_Comfort_blue.webp', label: 'Value Combo Pack' }
     ]
   },
   {
     id: 3,
     name: 'Comfort Pink (Floral Bloom)',
     category: 'Fabric Care',
-    image: '/assets/products/S_Comfort_pink.png',
+    image: '/assets/products/S_Comfort_pink.webp',
     description: 'Infused with essential floral oils for long-lasting perfume fragrance and cashmere-like softness.',
     variants: [
-      { src: '/assets/products/S_Comfort_pink.png', label: 'Standard Bottle' },
-      { src: '/assets/products/5L_Comfort_pink.png', label: '5L Bulk Can' },
-      { src: '/assets/products/WOS_Comfort_pink.png', label: 'Refill Pack' },
-      { src: '/assets/products/C_Comfort_pink.png', label: 'Value Combo Pack' }
+      { src: '/assets/products/S_Comfort_pink.webp', label: 'Standard Bottle' },
+      { src: '/assets/products/5L_Comfort_pink.webp', label: '5L Bulk Can' },
+      { src: '/assets/products/WOS_Comfort_pink.webp', label: 'Refill Pack' },
+      { src: '/assets/products/C_Comfort_pink.webp', label: 'Value Combo Pack' }
     ]
   },
   {
     id: 4,
     name: 'Dishwash Gel',
     category: 'Kitchen Care',
-    image: '/assets/products/S_Dishwash.png',
+    image: '/assets/products/S_Dishwash.webp',
     description: 'Tough on grease, gentle on hands. Concentrated lemon gel cuts through stubborn oil instantly.',
     variants: [
-      { src: '/assets/products/S_Dishwash.png', label: 'Standard Bottle' },
-      { src: '/assets/products/5L_Dishwash.png', label: '5L Bulk Can' },
-      { src: '/assets/products/WOS_Dishwash.png', label: 'Refill Pack' },
-      { src: '/assets/products/C_Dishwash.png', label: 'Value Combo Pack' }
+      { src: '/assets/products/S_Dishwash.webp', label: 'Standard Bottle' },
+      { src: '/assets/products/5L_Dishwash.webp', label: '5L Bulk Can' },
+      { src: '/assets/products/WOS_Dishwash.webp', label: 'Refill Pack' },
+      { src: '/assets/products/C_Dishwash.webp', label: 'Value Combo Pack' }
     ]
   },
   {
     id: 5,
     name: 'Floor Cleaner (Floral & Citrus)',
     category: 'Floor Care',
-    image: '/assets/products/S_Floorwash_pink.png',
+    image: '/assets/products/S_Floorwash_pink.webp',
     description: 'Multi-surface floor cleaner that lifts daily dirt and grime, leaving a clean shine and lasting floral or citrus freshness.',
     variants: [
-      { src: '/assets/products/S_Floorwash_pink.png', label: 'Pink Floral Bottle' },
-      { src: '/assets/products/5L_Floowcelaner_pink.png', label: 'Pink Floral 5L Can' },
-      { src: '/assets/products/WOS_Floorwash_pink.png', label: 'Pink Refill Pack' },
-      { src: '/assets/products/C_Floorwash_pink.png', label: 'Pink Combo Pack' },
-      { src: '/assets/products/S_Floorwash_yellow.png', label: 'Yellow Citrus Bottle' },
-      { src: '/assets/products/5L_Floorcleaner_yellow.png', label: 'Yellow Citrus 5L Can' },
-      { src: '/assets/products/WOS_Floorwash_yellow.png', label: 'Yellow Refill Pack' },
-      { src: '/assets/products/C_Floorwash_yellow.png', label: 'Yellow Combo Pack' }
+      { src: '/assets/products/S_Floorwash_pink.webp', label: 'Pink Floral Bottle' },
+      { src: '/assets/products/5L_Floowcelaner_pink.webp', label: 'Pink Floral 5L Can' },
+      { src: '/assets/products/WOS_Floorwash_pink.webp', label: 'Pink Refill Pack' },
+      { src: '/assets/products/C_Floorwash_pink.webp', label: 'Pink Combo Pack' },
+      { src: '/assets/products/S_Floorwash_yellow.webp', label: 'Yellow Citrus Bottle' },
+      { src: '/assets/products/5L_Floorcleaner_yellow.webp', label: 'Yellow Citrus 5L Can' },
+      { src: '/assets/products/WOS_Floorwash_yellow.webp', label: 'Yellow Refill Pack' },
+      { src: '/assets/products/C_Floorwash_yellow.webp', label: 'Yellow Combo Pack' }
     ]
   },
   {
     id: 6,
     name: 'Antibacterial Handwash',
     category: 'Hygiene & Sanitation',
-    image: '/assets/products/S_Handwash_pink.png',
+    image: '/assets/products/S_Handwash_pink.webp',
     description: 'Moisturizing liquid hand soap enriched with skin conditioners and antimicrobial action.',
     variants: [
-      { src: '/assets/products/S_Handwash_pink.png', label: 'Rose Velvet' },
-      { src: '/assets/products/S_Handwash_green.png', label: 'Green Apple' },
-      { src: '/assets/products/S_Handwash_yellow.png', label: 'Lemon Fresh' }
+      { src: '/assets/products/S_Handwash_pink.webp', label: 'Rose Velvet' },
+      { src: '/assets/products/S_Handwash_green.webp', label: 'Green Apple' },
+      { src: '/assets/products/S_Handwash_yellow.webp', label: 'Lemon Fresh' }
     ]
   },
   {
     id: 7,
     name: 'Advanced Toilet Cleaner',
     category: 'Hygiene & Sanitation',
-    image: '/assets/products/S_Toiletcleaner.png',
+    image: '/assets/products/S_Toiletcleaner.webp',
     description: 'Thick gel formula that clings to bowl surfaces to lift tough stains, limescale, and mineral buildup.',
     variants: [
-      { src: '/assets/products/S_Toiletcleaner.png', label: 'Standard Bottle' },
-      { src: '/assets/products/5L_Toiletcleaner.png', label: '5L Bulk Can' },
-      { src: '/assets/products/WOS_Toiletcleaner.png', label: 'Refill Pack' },
-      { src: '/assets/products/C_Toilercleaner.png', label: 'Value Combo Pack' }
+      { src: '/assets/products/S_Toiletcleaner.webp', label: 'Standard Bottle' },
+      { src: '/assets/products/5L_Toiletcleaner.webp', label: '5L Bulk Can' },
+      { src: '/assets/products/WOS_Toiletcleaner.webp', label: 'Refill Pack' },
+      { src: '/assets/products/C_Toiletcleaner.webp', label: 'Value Combo Pack' }
     ]
   },
   {
     id: 8,
     name: 'Crystal Glass Cleaner',
     category: 'Surface Care',
-    image: '/assets/products/S_Glasscleaner.png',
+    image: '/assets/products/S_Glasscleaner.webp',
     description: 'Quick-drying streak-free formula for sparkling clear windows, mirrors, screens, and metallic fixtures.',
     variants: [
-      { src: '/assets/products/S_Glasscleaner.png', label: 'Standard Spray' },
-      { src: '/assets/products/5L_Glasscleaner.png', label: '5L Bulk Can' },
-      { src: '/assets/products/WOS_Glasscleaner.png', label: 'Refill Pack' },
-      { src: '/assets/products/C_Glasscleaner.png', label: 'Value Combo Pack' }
+      { src: '/assets/products/S_Glasscleaner.webp', label: 'Standard Spray' },
+      { src: '/assets/products/5L_Glasscleaner.webp', label: '5L Bulk Can' },
+      { src: '/assets/products/WOS_Glasscleaner.webp', label: 'Refill Pack' },
+      { src: '/assets/products/C_glasscleaner.webp', label: 'Value Combo Pack' }
     ]
   },
   {
     id: 9,
     name: 'Heavy-Duty Tile Cleaner',
     category: 'Surface Care',
-    image: '/assets/products/S_Tilescleaner.png',
+    image: '/assets/products/S_Tilescleaner.webp',
     description: 'Dissolves soap scum, hard water deposits, grout discoloration, and grime across ceramic tile floors.',
     variants: [
-      { src: '/assets/products/S_Tilescleaner.png', label: 'Standard Bottle' },
-      { src: '/assets/products/5L_Tilescleaner.png', label: '5L Bulk Can' },
-      { src: '/assets/products/C_Tilescleaner.png', label: 'Value Combo Pack' }
+      { src: '/assets/products/S_Tilescleaner.webp', label: 'Standard Bottle' },
+      { src: '/assets/products/5L_Tilescleaner.webp', label: '5L Bulk Can' },
+      { src: '/assets/products/C_Tilescleaner.webp', label: 'Value Combo Pack' }
     ]
   },
   {
     id: 10,
     name: 'Sanitizing Phenyol',
     category: 'Floor Care',
-    image: '/assets/products/S_Phenyol.png',
+    image: '/assets/products/S_Phenyol.webp',
     description: 'Commercial grade disinfectant phenyol liquid for hospitals, offices, institutions, and home floors.',
     variants: [
-      { src: '/assets/products/S_Phenyol.png', label: 'Standard Bottle' },
-      { src: '/assets/products/5L_Phenyol.png', label: '5L Bulk Can' },
-      { src: '/assets/products/C_Phenyol.png', label: 'Value Combo Pack' }
+      { src: '/assets/products/S_Phenyol.webp', label: 'Standard Bottle' },
+      { src: '/assets/products/5L_Phenyol.webp', label: '5L Bulk Can' },
+      { src: '/assets/products/C_Phenyol.webp', label: 'Value Combo Pack' }
     ]
   }
 ];
 
 const categories = ['All', 'Fabric Care', 'Kitchen Care', 'Floor Care', 'Hygiene & Sanitation', 'Surface Care'];
 
-const ProductVariantCarousel = ({ variants }) => {
+const ProductVariantCarousel = ({ variants, productName }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
@@ -167,7 +167,7 @@ const ProductVariantCarousel = ({ variants }) => {
           transition={{ duration: 0.4 }}
           className="variant-slide"
         >
-          <img src={variants[currentIndex].src} alt={variants[currentIndex].label} className="variant-img" />
+          <img src={variants[currentIndex].src} alt={`Ponnangai ${productName} ${variants[currentIndex].label}`} className="variant-img" loading="lazy" decoding="async" />
           <span className="badge-orange variant-tag">{variants[currentIndex].label}</span>
         </motion.div>
       </AnimatePresence>
@@ -177,6 +177,8 @@ const ProductVariantCarousel = ({ variants }) => {
           {variants.map((v, idx) => (
             <button
               key={idx}
+              type="button"
+              aria-label={`View ${v.label}`}
               className={`dot ${idx === currentIndex ? 'active' : ''}`}
               onClick={() => setCurrentIndex(idx)}
             />
@@ -227,7 +229,7 @@ const Products = () => {
     const itemList = cartItems.map(item => `- ${item.name} (${item.category})`).join('%0A');
     const message = `Hi Ponnangai Team, I would like to request a bulk quote for the following items:%0A${itemList}%0A%0AMy Name: ${customerName}%0APhone: ${customerPhone}`;
     
-    window.open(`https://wa.me/917092148969?text=${message}`, '_blank');
+    window.open(`https://wa.me/917550095969?text=${message}`, '_blank');
     setIsCartOpen(false);
     setCartItems([]);
     setCustomerName('');
@@ -320,12 +322,7 @@ const Products = () => {
                 className="product-card glass-panel shine-sweep"
               >
                 <div className="product-card-header">
-                  <div>
-                    <span className="badge-blue mb-1">{product.category}</span>
-                    <span className="font-mono" style={{ fontSize: '0.72rem', color: '#64748B', display: 'block', marginTop: '3px', fontWeight: 600 }}>
-                      SKU: PE-{product.category.slice(0,3).toUpperCase()}-{100 + product.id}
-                    </span>
-                  </div>
+                  <span className="badge-blue">{product.category}</span>
                   <button 
                     className="card-cart-btn shine-sweep"
                     onClick={() => addToCart(product)}
@@ -338,7 +335,7 @@ const Products = () => {
                 <div className="product-card-img-box" onClick={() => setSelectedProduct(product)}>
                   <motion.img 
                     src={product.image} 
-                    alt={product.name} 
+                    alt={`Ponnangai ${product.name}`} 
                     loading="lazy"
                     decoding="async"
                     whileHover={{ scale: 1.08 }}
@@ -367,7 +364,7 @@ const Products = () => {
                     onClick={() => setSelectedProduct(product)}
                   >
                     <Info size={16} />
-                    <span>Inspect Variants & Details</span>
+                    <span>View More</span>
                   </button>
                 </div>
               </motion.div>
@@ -384,13 +381,10 @@ const Products = () => {
           title={selectedProduct.name}
         >
           <div className="modal-product-wrapper">
-            <ProductVariantCarousel variants={selectedProduct.variants} />
+            <ProductVariantCarousel variants={selectedProduct.variants} productName={selectedProduct.name} />
             <div className="modal-product-info">
-              <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap' }}>
+              <div style={{ marginBottom: '10px' }}>
                 <span className="badge-blue">{selectedProduct.category}</span>
-                <span className="font-mono" style={{ fontSize: '0.78rem', color: '#64748B', background: '#F1F5F9', padding: '3px 8px', borderRadius: '4px', fontWeight: 600 }}>
-                  SKU: PE-{selectedProduct.category.slice(0,3).toUpperCase()}-{100 + selectedProduct.id}
-                </span>
               </div>
               <h3>{selectedProduct.name}</h3>
               <p>{selectedProduct.description}</p>
@@ -408,7 +402,7 @@ const Products = () => {
                 </button>
 
                 <a 
-                  href={`https://wa.me/917092148969?text=Hi, I would like to enquire about ${encodeURIComponent(selectedProduct.name)}`}
+                  href={`https://wa.me/917550095969?text=Hi, I would like to enquire about ${encodeURIComponent(selectedProduct.name)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-outline"
@@ -437,7 +431,7 @@ const Products = () => {
                 <div className="cart-items-list">
                   {cartItems.map((item) => (
                     <div key={item.id} className="cart-item-row">
-                      <img src={item.image} alt={item.name} />
+                      <img src={item.image} alt={`Ponnangai ${item.name}`} loading="lazy" decoding="async" />
                       <div className="cart-item-info">
                         <h4>{item.name}</h4>
                         <span>{item.category}</span>
