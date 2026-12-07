@@ -48,7 +48,7 @@
   --bg-card: #FFFFFF;
   
   --text-dark: #0F172A;
-  --text-muted: #64748B;
+  --text-muted: #475569;
   --text-light: #F8FAFC;
   --border-color: #E2E8F0;
   --border-glow: rgba(255, 109, 0, 0.25);
@@ -92,6 +92,16 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+::selection {
+  background-color: var(--orange-200);
+  color: var(--blue-900);
+}
+
+::-moz-selection {
+  background-color: var(--orange-200);
+  color: var(--blue-900);
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: 700;
@@ -104,12 +114,55 @@ a {
   color: inherit;
 }
 
+.form-consent {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+  text-align: left;
+}
+
+.form-consent input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+  accent-color: var(--primary-orange);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.form-consent label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.form-consent-link {
+  color: var(--primary-orange);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.form-consent-link:hover {
+  color: var(--orange-600);
+}
+
 button {
   cursor: pointer;
   font-family: var(--font-heading);
   border: none;
   background: none;
   outline: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--orange-500);
+  outline-offset: 3px;
 }
 
 img {
@@ -155,7 +208,7 @@ img {
   font-size: 0.82rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--blue-500);
+  color: var(--blue-600);
   font-weight: 600;
 }
 
@@ -164,7 +217,7 @@ img {
   font-size: 0.82rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--orange-500);
+  color: var(--orange-700);
   font-weight: 600;
 }
 
@@ -376,7 +429,7 @@ img {
   gap: 0.4rem;
   padding: 0.35rem 0.9rem;
   background: var(--primary-orange-light);
-  color: var(--primary-orange);
+  color: var(--orange-700);
   border-radius: var(--radius-full);
   font-family: var(--font-mono);
   font-size: 0.78rem;
