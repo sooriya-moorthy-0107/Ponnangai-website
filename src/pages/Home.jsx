@@ -505,7 +505,7 @@ const Home = () => {
                 Explore verified Google Business profiles across Aynavaram, Amjikarai, and Kolathur.
               </p>
             </div>
-            <Link to="/reviews" className="btn btn-outline">
+            <Link to="/blog#reviews" className="btn btn-outline">
               <span>All Reviews</span>
               <ArrowRight size={16} />
             </Link>
@@ -539,7 +539,7 @@ const Home = () => {
                   <span>View Google Reviews</span>
                   <ExternalLink size={16} />
                 </a>
-                <Link to="/reviews" className="btn btn-outline">
+                <Link to="/blog#reviews" className="btn btn-outline">
                   <span>Compare All 3 Branches</span>
                 </Link>
               </div>

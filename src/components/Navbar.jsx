@@ -26,7 +26,6 @@ const Navbar = () => {
     { path: '/about', label: 'About Us' },
     { path: '/products', label: 'Products Catalog' },
     { path: '/blog', label: 'Blog' },
-    { path: '/reviews', label: 'Reviews' },
     { path: '/contact', label: 'Contact' },
   ];
 

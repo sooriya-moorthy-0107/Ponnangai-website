@@ -81,13 +81,13 @@ const Footer = () => {
               <Phone size={18} aria-hidden="true" />
             </motion.a>
             <motion.a 
-              href="#headquarters" 
+              href="#factory" 
               className="social-icon" 
               onClick={(e) => handleIconClick(e, 'map')}
               whileHover={{ scale: 1.15, backgroundColor: "var(--primary-orange)" }}
               whileTap={{ scale: 0.9 }}
               title="Location"
-              aria-label="Manufacturing Location"
+              aria-label="Factory Location"
             >
               <MapPin size={18} aria-hidden="true" />
             </motion.a>
@@ -100,16 +100,15 @@ const Footer = () => {
             <li><Link to="/" onClick={() => triggerLoader()}>Home Page</Link></li>
             <li><Link to="/about">About Our Heritage</Link></li>
             <li><Link to="/products">Product Catalog</Link></li>
-            <li><Link to="/blog">Blog &amp; Guides</Link></li>
-            <li><Link to="/reviews">Google Reviews</Link></li>
+            <li><Link to="/blog">Blog &amp; Reviews</Link></li>
             <li><Link to="/contact">Get In Touch</Link></li>
             <li><Link to="/privacy-policy">Privacy Policy</Link></li>
             <li><Link to="/terms">Terms &amp; Bulk Order Policy</Link></li>
           </ul>
         </div>
 
-        <div className="footer-contact-col" id="headquarters">
-          <h4>Headquarters</h4>
+        <div className="footer-contact-col" id="factory">
+          <h4>Factory</h4>
           <ul className="footer-contact-list">
             <li>
               <button

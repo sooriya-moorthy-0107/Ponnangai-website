@@ -1,22 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ArrowRight, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 const carouselItems = [
-  { id: 1, src: '/assets/products/S_Clothwash.webp', title: 'Premium Clothwash', tag: 'High-Performance', desc: 'Tough on stains, ultra gentle on premium fabrics' },
-  { id: 2, src: '/assets/products/S_Comfort_blue.webp', title: 'Fabric Softener (Blue)', tag: 'Fresh Scent', desc: 'Long-lasting morning fragrance for soft garments' },
-  { id: 3, src: '/assets/products/S_Comfort_pink.webp', title: 'Fabric Softener (Pink)', tag: 'Floral Bloom', desc: 'Lush floral freshness engineered for all garments' },
-  { id: 4, src: '/assets/products/S_Dishwash.webp', title: 'Power Dishwash Gel', tag: 'Instant Grease-Cut', desc: 'Removes stubborn oil & residue in seconds' },
-  { id: 5, src: '/assets/products/S_Floorwash_pink.webp', title: 'Floral Floor Cleaner', tag: 'Deep Clean', desc: 'Fresh floral cleanliness for everyday floors' },
-  { id: 6, src: '/assets/products/S_Floorwash_yellow.webp', title: 'Citrus Floor Cleaner', tag: 'Radiant Shine', desc: 'Refreshing zesty lemon aroma & streak-free shine' },
-  { id: 7, src: '/assets/products/S_Toiletcleaner.webp', title: 'Advanced Toilet Cleaner', tag: 'Thick Gel', desc: 'Clings to the bowl to lift tough stains and limescale' },
-  { id: 8, src: '/assets/products/S_Handwash_green.webp', title: 'Green Apple Handwash', tag: 'Skin Safe', desc: 'Anti-bacterial formula with moisturizing vitamins' },
-  { id: 9, src: '/assets/products/S_Handwash_pink.webp', title: 'Rose Velvet Handwash', tag: 'Soft Touch', desc: 'Delicate rose aroma with deep hydration' },
-  { id: 10, src: '/assets/products/S_Handwash_yellow.webp', title: 'Zesty Lemon Handwash', tag: 'Deep Clean', desc: 'Protects hands while washing away everyday bacteria' },
-  { id: 11, src: '/assets/products/S_Glasscleaner.webp', title: 'Crystal Glass Cleaner', tag: 'Streak-Free', desc: 'Mirror finish clarity for glass & windows' },
-  { id: 12, src: '/assets/products/S_Tilescleaner.webp', title: 'Heavy-Duty Tile Cleaner', tag: 'Deep Clean', desc: 'Restores tile grout & eliminates hard stains' },
-  { id: 13, src: '/assets/products/S_Phenyol.webp', title: 'Sanitizing Phenyol', tag: 'Industrial Grade', desc: 'Comprehensive floor disinfectant & deodorizer' }
+  { id: 1, src: '/assets/products/S_Clothwash.webp', title: 'Premium Clothwash', tag: 'High-Performance', category: 'Fabric Care', desc: 'Tough on stains, ultra gentle on premium fabrics', tagColor: '#1D4ED8', tagBg: 'rgba(37, 99, 235, 0.12)', tagBorder: 'rgba(37, 99, 235, 0.32)', glow: 'rgba(37, 99, 235, 0.18)' },
+  { id: 2, src: '/assets/products/S_Comfort_blue.webp', title: 'Fabric Softener (Blue)', tag: 'Fresh Scent', category: 'Fabric Care', desc: 'Long-lasting morning fragrance for soft garments', tagColor: '#0369A1', tagBg: 'rgba(14, 165, 233, 0.14)', tagBorder: 'rgba(14, 165, 233, 0.35)', glow: 'rgba(14, 165, 233, 0.18)' },
+  { id: 3, src: '/assets/products/S_Comfort_pink.webp', title: 'Fabric Softener (Pink)', tag: 'Floral Bloom', category: 'Fabric Care', desc: 'Lush floral freshness engineered for all garments', tagColor: '#BE185D', tagBg: 'rgba(236, 72, 153, 0.12)', tagBorder: 'rgba(236, 72, 153, 0.32)', glow: 'rgba(236, 72, 153, 0.18)' },
+  { id: 4, src: '/assets/products/S_Dishwash.webp', title: 'Power Dishwash Gel', tag: 'Instant Grease-Cut', category: 'Kitchen Care', desc: 'Removes stubborn oil & residue in seconds', tagColor: '#B45309', tagBg: 'rgba(245, 158, 11, 0.16)', tagBorder: 'rgba(245, 158, 11, 0.38)', glow: 'rgba(245, 158, 11, 0.2)' },
+  { id: 5, src: '/assets/products/S_Floorwash_pink.webp', title: 'Floral Floor Cleaner', tag: 'Deep Clean', category: 'Floor Care', desc: 'Fresh floral cleanliness for everyday floors', tagColor: '#BE123C', tagBg: 'rgba(244, 63, 94, 0.12)', tagBorder: 'rgba(244, 63, 94, 0.32)', glow: 'rgba(244, 63, 94, 0.18)' },
+  { id: 6, src: '/assets/products/S_Floorwash_yellow.webp', title: 'Citrus Floor Cleaner', tag: 'Radiant Shine', category: 'Floor Care', desc: 'Refreshing zesty lemon aroma & streak-free shine', tagColor: '#A16207', tagBg: 'rgba(234, 179, 8, 0.18)', tagBorder: 'rgba(234, 179, 8, 0.4)', glow: 'rgba(234, 179, 8, 0.2)' },
+  { id: 7, src: '/assets/products/S_Toiletcleaner.webp', title: 'Advanced Toilet Cleaner', tag: 'Thick Gel', category: 'Hygiene & Sanitation', desc: 'Clings to the bowl to lift tough stains and limescale', tagColor: '#1E40AF', tagBg: 'rgba(37, 99, 235, 0.12)', tagBorder: 'rgba(37, 99, 235, 0.32)', glow: 'rgba(37, 99, 235, 0.18)' },
+  { id: 8, src: '/assets/products/S_Handwash_green.webp', title: 'Green Apple Handwash', tag: 'Skin Safe', category: 'Hygiene & Sanitation', desc: 'Anti-bacterial formula with moisturizing vitamins', tagColor: '#15803D', tagBg: 'rgba(34, 197, 94, 0.13)', tagBorder: 'rgba(34, 197, 94, 0.35)', glow: 'rgba(34, 197, 94, 0.18)' },
+  { id: 9, src: '/assets/products/S_Handwash_pink.webp', title: 'Rose Velvet Handwash', tag: 'Soft Touch', category: 'Hygiene & Sanitation', desc: 'Delicate rose aroma with deep hydration', tagColor: '#BE185D', tagBg: 'rgba(236, 72, 153, 0.12)', tagBorder: 'rgba(236, 72, 153, 0.32)', glow: 'rgba(236, 72, 153, 0.18)' },
+  { id: 10, src: '/assets/products/S_Handwash_yellow.webp', title: 'Zesty Lemon Handwash', tag: 'Deep Clean', category: 'Hygiene & Sanitation', desc: 'Protects hands while washing away everyday bacteria', tagColor: '#A16207', tagBg: 'rgba(234, 179, 8, 0.18)', tagBorder: 'rgba(234, 179, 8, 0.4)', glow: 'rgba(234, 179, 8, 0.2)' },
+  { id: 11, src: '/assets/products/S_Glasscleaner.webp', title: 'Crystal Glass Cleaner', tag: 'Streak-Free', category: 'Surface Care', desc: 'Mirror finish clarity for glass & windows', tagColor: '#0369A1', tagBg: 'rgba(6, 182, 212, 0.13)', tagBorder: 'rgba(6, 182, 212, 0.35)', glow: 'rgba(6, 182, 212, 0.18)' },
+  { id: 12, src: '/assets/products/S_Tilescleaner.webp', title: 'Heavy-Duty Tile Cleaner', tag: 'Deep Clean', category: 'Surface Care', desc: 'Restores tile grout & eliminates hard stains', tagColor: '#B84500', tagBg: 'rgba(255, 109, 0, 0.12)', tagBorder: 'rgba(255, 109, 0, 0.35)', glow: 'rgba(255, 109, 0, 0.18)' },
+  { id: 13, src: '/assets/products/S_Phenyol.webp', title: 'Sanitizing Phenyol', tag: 'Industrial Grade', category: 'Floor Care', desc: 'Comprehensive floor disinfectant & deodorizer', tagColor: '#0F766E', tagBg: 'rgba(20, 184, 166, 0.13)', tagBorder: 'rgba(20, 184, 166, 0.35)', glow: 'rgba(20, 184, 166, 0.18)' }
 ];
 
 const HeroCarousel = () => {
@@ -87,13 +87,35 @@ const HeroCarousel = () => {
     >
       <div className="carousel-card glass-panel shine-sweep">
         {/* Glow ambient halo */}
-        <div className="carousel-glow-bg" />
+        <div className="carousel-glow-bg" style={{ background: currentItem.glow }} />
 
         {/* Top Bar */}
         <div className="carousel-top-bar">
-          <span className="badge-orange font-mono">
-            {currentItem.tag}
-          </span>
+          <AnimatePresence mode="wait">
+            <motion.button
+              key={`tag-${currentIndex}`}
+              type="button"
+              className="carousel-tag-btn font-mono"
+              style={{
+                color: currentItem.tagColor,
+                backgroundColor: currentItem.tagBg,
+                borderColor: currentItem.tagBorder
+              }}
+              onClick={() => navigate('/products')}
+              initial={{ opacity: 0, y: -6, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 6, scale: 0.94 }}
+              whileHover={{ scale: 1.05, y: -1 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ duration: 0.22 }}
+              aria-label={`Explore ${currentItem.title} (${currentItem.tag})`}
+              title={`View ${currentItem.title} in catalog`}
+            >
+              <span className="carousel-tag-dot" style={{ backgroundColor: currentItem.tagColor }} aria-hidden="true" />
+              <span>{currentItem.tag}</span>
+              <ArrowUpRight size={13} className="carousel-tag-arrow" aria-hidden="true" />
+            </motion.button>
+          </AnimatePresence>
 
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
             <button 
