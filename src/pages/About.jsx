@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { Sparkles, ShieldCheck, Factory, Award, CheckCircle } from 'lucide-react';
+import { Droplets, ShieldCheck, Factory, Award, CheckCircle } from 'lucide-react';
 import './About.css';
 
 const About = () => {
@@ -39,9 +39,6 @@ const About = () => {
             variants={staggerContainer}
             className="text-center"
           >
-            <motion.span variants={fadeInUp} className="badge-orange mb-2">
-              <Sparkles size={14} /> Our Heritage & Vision
-            </motion.span>
             <motion.h1 variants={fadeInUp} className="section-title">
               Crafting Excellence in <span>Hygiene & Cleanliness</span>
             </motion.h1>
@@ -94,7 +91,7 @@ const About = () => {
             transition={{ duration: 0.7 }}
             whileHover={{ y: -6 }}
           >
-            <img src="/assets/products/professional.png" alt="Ponnangai Cleaning Facility" />
+            <img src="/assets/products/professional.webp" alt="Ponnangai Cleaning Facility" loading="lazy" decoding="async" />
             <div className="image-card-overlay">
               <Factory size={28} className="overlay-icon" />
               <div>
@@ -151,7 +148,7 @@ const About = () => {
               className="value-card glass-panel shine-sweep"
               whileHover={{ y: -8, boxShadow: "0 20px 40px var(--orange-glow)" }}
             >
-              <div className="value-icon icon-orange"><Sparkles size={32} /></div>
+              <div className="value-icon icon-orange"><Droplets size={32} /></div>
               <h3>Delightful Fragrances</h3>
               <p>Infused with fresh ocean, floral, and citrus scents that keep environments smelling fresh for hours.</p>
             </motion.div>
@@ -171,7 +168,7 @@ const About = () => {
             className="mx-auto"
             style={{ maxWidth: '680px' }}
           >
-            <span className="badge-orange mb-3 font-mono">Partner With Us</span>
+            <p className="font-mono" style={{ color: 'var(--orange-400)', fontSize: '0.82rem', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.75rem', fontWeight: 600 }}>Partner With Us</p>
             <h2 style={{ fontSize: '2.4rem', color: '#FFFFFF', marginBottom: '1rem', fontWeight: 800 }}>Ready to Order in <span style={{ color: 'var(--orange-400)' }}>Commercial Bulk?</span></h2>
             <p style={{ color: '#CBD5E1', fontSize: '1.1rem', marginBottom: '2.25rem', lineHeight: 1.6 }}>
               Get in touch with our Chennai manufacturing team today for custom quotations, 5L institutional cans, and pan-India distribution supply.

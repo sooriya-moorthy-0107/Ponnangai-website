@@ -310,34 +310,24 @@ img {
 }
 
 /* Signature Shine Sweep Animation (§3.4 & §6) */
+/* Subtle Hover Elevation (replaces harsh diagonal glare sweep) */
 .shine-sweep, .glass-panel, .glass-panel--elevated, .glass-card-dark, .btn {
   position: relative;
   overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.shine-sweep::after, .glass-panel::after, .glass-panel--elevated::after, .glass-card-dark::after, .btn::after {
+.btn::after {
   content: "";
   position: absolute;
-  top: -50%;
-  left: 0;
-  width: 45%;
-  height: 200%;
-  background: linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.35) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  transform: translate3d(-180%, 0, 0) rotate(28deg);
-  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.75s ease;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.08);
   opacity: 0;
+  transition: opacity 0.25s ease;
   pointer-events: none;
-  z-index: 5;
-  will-change: transform, opacity;
 }
 
-.shine-sweep:hover::after, .glass-panel:hover::after, .glass-panel--elevated:hover::after, .glass-card-dark:hover::after, .btn:hover::after {
-  transform: translate3d(380%, 0, 0) rotate(28deg);
+.btn:hover::after {
   opacity: 1;
 }
 

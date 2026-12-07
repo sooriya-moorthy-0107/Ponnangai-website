@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Send, Download } from 'lucide-react';
 import { toast } from 'sonner';
@@ -11,8 +12,12 @@ const EnquiryModal = ({ isOpen, onClose, initialProduct = '' }) => {
     email: '',
     message: ''
   });
+  const [consent, setConsent] = useState(false);
 
   useEffect(() => {
+    if (isOpen) {
+      setConsent(false);
+    }
     if (initialProduct) {
       setFormData(prev => ({
         ...prev,
@@ -32,8 +37,12 @@ const EnquiryModal = ({ isOpen, onClose, initialProduct = '' }) => {
 
   const handleEnquire = (e) => {
     e.preventDefault();
+    if (!consent) {
+      toast.error('Please agree to the Privacy Policy and consent to being contacted.');
+      return;
+    }
     const text = `Hello Ponnangai Enterprises,%0A%0AMy Name: ${encodeURIComponent(formData.name)}%0APhone/WhatsApp: ${encodeURIComponent(formData.phone)}%0AEmail: ${encodeURIComponent(formData.email || 'N/A')}%0AMessage: ${encodeURIComponent(formData.message)}`;
-    window.open(`https://wa.me/917092148969?text=${text}`, '_blank');
+    window.open(`https://wa.me/917550095969?text=${text}`, '_blank');
     toast.success('Opening WhatsApp inquiry window...');
     onClose();
   };
@@ -101,6 +110,23 @@ const EnquiryModal = ({ isOpen, onClose, initialProduct = '' }) => {
               required 
               style={{ padding: '0.65rem 1rem' }}
             />
+          </div>
+
+          <div className="form-consent">
+            <input
+              type="checkbox"
+              id="modal-consent"
+              checked={consent}
+              onChange={(e) => setConsent(e.target.checked)}
+              required
+            />
+            <label htmlFor="modal-consent">
+              I agree to the{' '}
+              <Link to="/privacy-policy" onClick={onClose} className="form-consent-link">
+                Privacy Policy
+              </Link>{' '}
+              and consent to being contacted via WhatsApp/phone/email.
+            </label>
           </div>
 
           {/* Interactive Dual Buttons Container */}

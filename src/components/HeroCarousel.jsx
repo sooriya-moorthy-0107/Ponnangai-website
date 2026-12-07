@@ -1,22 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Sparkles, ArrowRight, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight, Pause, Play } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 const carouselItems = [
-  { id: 1, src: '/assets/products/S_Clothwash.png', title: 'Premium Clothwash', tag: 'High-Performance', desc: 'Tough on stains, ultra gentle on premium fabrics' },
-  { id: 2, src: '/assets/products/S_Comfort_blue.png', title: 'Fabric Softener (Blue)', tag: 'Fresh Scent', desc: 'Long-lasting morning fragrance for soft garments' },
-  { id: 3, src: '/assets/products/S_Comfort_pink.png', title: 'Fabric Softener (Pink)', tag: 'Floral Bloom', desc: 'Lush floral freshness engineered for all garments' },
-  { id: 4, src: '/assets/products/S_Dishwash.png', title: 'Power Dishwash Gel', tag: 'Instant Grease-Cut', desc: 'Removes stubborn oil & residue in seconds' },
-  { id: 5, src: '/assets/products/S_Floorwash_pink.png', title: 'Floral Floor Cleaner', tag: 'Deep Clean', desc: 'Fresh floral cleanliness for everyday floors' },
-  { id: 6, src: '/assets/products/S_Floorwash_yellow.png', title: 'Citrus Floor Cleaner', tag: 'Radiant Shine', desc: 'Refreshing zesty lemon aroma & streak-free shine' },
-  { id: 7, src: '/assets/products/S_Toiletcleaner.png', title: 'Advanced Toilet Cleaner', tag: 'Thick Gel', desc: 'Clings to the bowl to lift tough stains and limescale' },
-  { id: 8, src: '/assets/products/S_Handwash_green.png', title: 'Green Apple Handwash', tag: 'Skin Safe', desc: 'Anti-bacterial formula with moisturizing vitamins' },
-  { id: 9, src: '/assets/products/S_Handwash_pink.png', title: 'Rose Velvet Handwash', tag: 'Soft Touch', desc: 'Delicate rose aroma with deep hydration' },
-  { id: 10, src: '/assets/products/S_Handwash_yellow.png', title: 'Zesty Lemon Handwash', tag: 'Deep Clean', desc: 'Protects hands while washing away everyday bacteria' },
-  { id: 11, src: '/assets/products/S_Glasscleaner.png', title: 'Crystal Glass Cleaner', tag: 'Streak-Free', desc: 'Mirror finish clarity for glass & windows' },
-  { id: 12, src: '/assets/products/S_Tilescleaner.png', title: 'Heavy-Duty Tile Cleaner', tag: 'Deep Clean', desc: 'Restores tile grout & eliminates hard stains' },
-  { id: 13, src: '/assets/products/S_Phenyol.png', title: 'Sanitizing Phenyol', tag: 'Industrial Grade', desc: 'Comprehensive floor disinfectant & deodorizer' }
+  { id: 1, src: '/assets/products/S_Clothwash.webp', title: 'Premium Clothwash', tag: 'High-Performance', desc: 'Tough on stains, ultra gentle on premium fabrics' },
+  { id: 2, src: '/assets/products/S_Comfort_blue.webp', title: 'Fabric Softener (Blue)', tag: 'Fresh Scent', desc: 'Long-lasting morning fragrance for soft garments' },
+  { id: 3, src: '/assets/products/S_Comfort_pink.webp', title: 'Fabric Softener (Pink)', tag: 'Floral Bloom', desc: 'Lush floral freshness engineered for all garments' },
+  { id: 4, src: '/assets/products/S_Dishwash.webp', title: 'Power Dishwash Gel', tag: 'Instant Grease-Cut', desc: 'Removes stubborn oil & residue in seconds' },
+  { id: 5, src: '/assets/products/S_Floorwash_pink.webp', title: 'Floral Floor Cleaner', tag: 'Deep Clean', desc: 'Fresh floral cleanliness for everyday floors' },
+  { id: 6, src: '/assets/products/S_Floorwash_yellow.webp', title: 'Citrus Floor Cleaner', tag: 'Radiant Shine', desc: 'Refreshing zesty lemon aroma & streak-free shine' },
+  { id: 7, src: '/assets/products/S_Toiletcleaner.webp', title: 'Advanced Toilet Cleaner', tag: 'Thick Gel', desc: 'Clings to the bowl to lift tough stains and limescale' },
+  { id: 8, src: '/assets/products/S_Handwash_green.webp', title: 'Green Apple Handwash', tag: 'Skin Safe', desc: 'Anti-bacterial formula with moisturizing vitamins' },
+  { id: 9, src: '/assets/products/S_Handwash_pink.webp', title: 'Rose Velvet Handwash', tag: 'Soft Touch', desc: 'Delicate rose aroma with deep hydration' },
+  { id: 10, src: '/assets/products/S_Handwash_yellow.webp', title: 'Zesty Lemon Handwash', tag: 'Deep Clean', desc: 'Protects hands while washing away everyday bacteria' },
+  { id: 11, src: '/assets/products/S_Glasscleaner.webp', title: 'Crystal Glass Cleaner', tag: 'Streak-Free', desc: 'Mirror finish clarity for glass & windows' },
+  { id: 12, src: '/assets/products/S_Tilescleaner.webp', title: 'Heavy-Duty Tile Cleaner', tag: 'Deep Clean', desc: 'Restores tile grout & eliminates hard stains' },
+  { id: 13, src: '/assets/products/S_Phenyol.webp', title: 'Sanitizing Phenyol', tag: 'Industrial Grade', desc: 'Comprehensive floor disinfectant & deodorizer' }
 ];
 
 const HeroCarousel = () => {
@@ -92,7 +92,6 @@ const HeroCarousel = () => {
         {/* Top Bar */}
         <div className="carousel-top-bar">
           <span className="badge-orange font-mono">
-            <Sparkles size={14} />
             {currentItem.tag}
           </span>
 

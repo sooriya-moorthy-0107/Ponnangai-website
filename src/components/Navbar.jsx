@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sparkles, Send } from 'lucide-react';
+import { Menu, X, Send } from 'lucide-react';
 import { useLoader } from '../context/LoaderContext';
 import { useEnquiry } from '../context/EnquiryContext';
 import './Navbar.css';
@@ -25,6 +25,8 @@ const Navbar = () => {
     { path: '/', label: 'Home' },
     { path: '/about', label: 'About Us' },
     { path: '/products', label: 'Products Catalog' },
+    { path: '/blog', label: 'Blog' },
+    { path: '/reviews', label: 'Reviews' },
     { path: '/contact', label: 'Contact' },
   ];
 
@@ -86,7 +88,7 @@ const Navbar = () => {
               onClick={() => openEnquiry()} 
               className="btn btn-primary nav-cta shine-sweep"
             >
-              <Sparkles size={16} />
+              <Send size={15} />
               <span>Enquire Now</span>
             </button>
           </motion.div>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Info, ShoppingCart, Check, X, Send, Sparkles, Filter } from 'lucide-react';
+import { Info, ShoppingCart, Check, X, Send, Filter } from 'lucide-react';
 import { toast } from 'sonner';
 import Modal from '../components/ui/Modal';
 import { useNavigate } from 'react-router-dom';
@@ -272,7 +272,6 @@ const Products = () => {
             transition={{ duration: 0.6 }}
             className="text-center"
           >
-            <span className="badge-orange mb-2"><Sparkles size={14} /> Full Product Catalog</span>
             <h1 className="section-title">Engineered <span>Hygiene Products</span></h1>
             <p className="section-subtitle">
               Browse our complete catalog of commercial & domestic housekeeping liquids, disinfectants, and bulk supplies.
