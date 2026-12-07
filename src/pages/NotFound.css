@@ -1,0 +1,300 @@
+.not-found-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7.5rem 1.5rem 4.5rem;
+  overflow: hidden;
+  background: linear-gradient(180deg, #F0F6FF 0%, #FFFFFF 100%);
+}
+
+/* Full-Page Pour & Foam Stage */
+.clothwash-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.pour-bottle-wrap {
+  position: absolute;
+  top: 5.25rem;
+  right: max(6%, 1.5rem);
+  width: clamp(95px, 14vw, 155px);
+  z-index: 4;
+  transform-origin: center center;
+  filter: drop-shadow(0 18px 30px rgba(15, 23, 42, 0.22));
+}
+
+.pour-bottle-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pour-stream {
+  position: absolute;
+  top: 7.5rem;
+  right: calc(max(6%, 1.5rem) + clamp(70px, 10vw, 118px));
+  width: 16px;
+  height: calc(100% - 7.5rem);
+  transform-origin: top center;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(124, 194, 255, 0.95) 20%,
+    rgba(37, 99, 235, 0.88) 70%,
+    rgba(56, 159, 255, 0.95) 100%
+  );
+  box-shadow: 0 0 22px rgba(56, 159, 255, 0.65);
+  z-index: 3;
+}
+
+/* Rising Cloth Wash Liquid + Foam */
+.foam-flood {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(240, 246, 255, 0.92) 0%,
+    rgba(187, 221, 255, 0.88) 14%,
+    rgba(56, 159, 255, 0.86) 45%,
+    rgba(37, 99, 235, 0.92) 78%,
+    rgba(30, 58, 138, 0.96) 100%
+  );
+  z-index: 2;
+}
+
+/* Foam Crest at Top of Rising Liquid */
+.foam-crest {
+  position: absolute;
+  top: -38px;
+  left: -4%;
+  right: -4%;
+  height: 76px;
+  pointer-events: none;
+}
+
+.foam-puff {
+  position: absolute;
+  top: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ffffff 0%,
+    #f0f6ff 60%,
+    rgba(224, 238, 255, 0.85) 100%
+  );
+  box-shadow:
+    inset 0 -6px 12px rgba(56, 159, 255, 0.2),
+    0 6px 18px rgba(255, 255, 255, 0.75);
+  animation: foamBob 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes foamBob {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    transform: translateY(-10px) scale(1.06);
+  }
+}
+
+/* Floating Soap Bubbles Across Full Page */
+.foam-bubbles-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.soap-bubble {
+  position: absolute;
+  bottom: -40px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(224, 238, 255, 0.45) 55%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.8);
+  animation: bubbleRise linear infinite;
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-45vh) translateX(14px) scale(1);
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-95vh) translateX(-12px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Foreground 404 Card */
+.not-found-container {
+  position: relative;
+  z-index: 10;
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.not-found-card {
+  text-align: center;
+  padding: 3.25rem 2.25rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+}
+
+.not-found-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--radius-full);
+  background: var(--orange-100);
+  color: var(--orange-600);
+  border: 1px solid var(--orange-200);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.not-found-code {
+  display: block;
+  font-size: clamp(4.25rem, 11vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--orange-500) 0%, var(--blue-600) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.65rem;
+}
+
+.not-found-card h1 {
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
+  color: var(--blue-900);
+  margin-bottom: 0.85rem;
+}
+
+.not-found-desc {
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  max-width: 490px;
+  margin: 0 auto 2rem;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  justify-content: center;
+  margin-bottom: 1.75rem;
+}
+
+.not-found-actions .btn-primary,
+.not-found-actions .btn-secondary,
+.not-found-actions .btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.35rem;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.not-found-actions .btn-primary {
+  background: var(--orange-500);
+  color: #ffffff;
+  box-shadow: var(--shadow-orange);
+}
+
+.not-found-actions .btn-secondary {
+  background: var(--blue-900);
+  color: #ffffff;
+}
+
+.not-found-actions .btn-outline {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+}
+
+.not-found-actions a:hover {
+  transform: translateY(-2px);
+}
+
+.not-found-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.not-found-back-link,
+.not-found-replay-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.35rem 0.6rem;
+  transition: color 0.2s ease;
+}
+
+.not-found-back-link:hover,
+.not-found-replay-link:hover {
+  color: var(--orange-500);
+}
+
+@media (max-width: 640px) {
+  .pour-bottle-wrap {
+    top: 4.75rem;
+    right: 0.75rem;
+    width: 82px;
+  }
+
+  .pour-stream {
+    top: 6.5rem;
+    right: calc(0.75rem + 56px);
+    width: 12px;
+  }
+
+  .not-found-card {
+    padding: 2.5rem 1.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foam-puff,
+  .soap-bubble {
+    animation: none;
+  }
+}
