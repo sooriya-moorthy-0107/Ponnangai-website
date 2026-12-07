@@ -18,14 +18,20 @@
   z-index: 1;
 }
 
-.pour-bottle-wrap {
+.pour-station {
   position: absolute;
-  top: 5.5rem;
-  right: max(12%, 2rem);
-  width: clamp(105px, 14vw, 165px);
+  top: 5.25rem;
+  width: clamp(78px, 11vw, 128px);
   z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pour-bottle-wrap {
+  width: 100%;
   transform-origin: center center;
-  filter: drop-shadow(0 18px 30px rgba(15, 23, 42, 0.22));
+  filter: drop-shadow(0 16px 26px rgba(15, 23, 42, 0.2));
 }
 
 .pour-bottle-img {
@@ -34,38 +40,24 @@
   display: block;
 }
 
-.pour-stream {
+.droplet-lane {
+  position: relative;
+  width: 30px;
+  height: 10px;
+  margin-top: -12px;
+  display: flex;
+  justify-content: center;
+}
+
+.pour-droplet {
   position: absolute;
-  top: 7.75rem;
-  right: calc(max(12%, 2rem) + clamp(82px, 10.5vw, 128px));
-  width: 18px;
-  height: calc(100% - 7.75rem);
-  transform-origin: top center;
-  border-radius: 999px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(124, 194, 255, 0.95) 22%,
-    rgba(37, 99, 235, 0.9) 50%,
-    rgba(124, 194, 255, 0.95) 78%,
-    rgba(56, 159, 255, 0.95) 100%
-  );
-  background-size: 100% 60px;
-  animation: streamFlow 0.45s linear infinite;
-  box-shadow: 0 0 24px rgba(56, 159, 255, 0.7);
-  z-index: 3;
+  top: 0;
+  width: 14px;
+  height: 20px;
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
 }
 
-@keyframes streamFlow {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 0 60px;
-  }
-}
-
-/* Rising Cloth Wash Liquid + Foam */
+/* Rising Foam & Liquid */
 .foam-flood {
   position: absolute;
   bottom: 0;
@@ -73,10 +65,10 @@
   right: 0;
   background: linear-gradient(
     180deg,
-    rgba(240, 246, 255, 0.94) 0%,
-    rgba(187, 221, 255, 0.9) 14%,
-    rgba(56, 159, 255, 0.88) 45%,
-    rgba(37, 99, 235, 0.94) 78%,
+    rgba(248, 251, 255, 0.96) 0%,
+    rgba(224, 238, 255, 0.93) 18%,
+    rgba(124, 194, 255, 0.88) 48%,
+    rgba(37, 99, 235, 0.93) 80%,
     rgba(30, 58, 138, 0.97) 100%
   );
   z-index: 2;
@@ -96,7 +88,7 @@
 .liquid-wave {
   width: 100%;
   height: 100%;
-  animation: waveSlide 3.5s linear infinite;
+  animation: waveSlide 3.4s linear infinite;
 }
 
 @keyframes waveSlide {
@@ -111,10 +103,10 @@
 /* Foam Crest at Top of Rising Liquid */
 .foam-crest {
   position: absolute;
-  top: -42px;
+  top: -44px;
   left: -4%;
   right: -4%;
-  height: 82px;
+  height: 86px;
   pointer-events: none;
 }
 
@@ -126,11 +118,11 @@
     circle at 35% 30%,
     #ffffff 0%,
     #f0f6ff 60%,
-    rgba(224, 238, 255, 0.88) 100%
+    rgba(224, 238, 255, 0.9) 100%
   );
   box-shadow:
-    inset 0 -6px 12px rgba(56, 159, 255, 0.2),
-    0 6px 18px rgba(255, 255, 255, 0.75);
+    inset 0 -6px 12px rgba(56, 159, 255, 0.18),
+    0 6px 18px rgba(255, 255, 255, 0.8);
   animation: foamBob 2.8s ease-in-out infinite alternate;
 }
 
@@ -160,8 +152,8 @@
     rgba(224, 238, 255, 0.45) 55%,
     rgba(255, 255, 255, 0.15) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.85);
   animation: bubbleRise linear infinite;
 }
 
@@ -198,7 +190,7 @@
   text-align: center;
   padding: 3.25rem 2.25rem;
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.95);
@@ -313,16 +305,13 @@
 }
 
 @media (max-width: 640px) {
-  .pour-bottle-wrap {
-    top: 4.75rem;
-    right: 1rem;
-    width: 86px;
+  .hide-mobile {
+    display: none;
   }
 
-  .pour-stream {
-    top: 6.5rem;
-    right: calc(1rem + 60px);
-    width: 12px;
+  .pour-station {
+    top: 4.75rem;
+    width: 72px;
   }
 
   .not-found-card {
@@ -331,7 +320,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pour-stream,
   .liquid-wave,
   .foam-puff,
   .soap-bubble {
