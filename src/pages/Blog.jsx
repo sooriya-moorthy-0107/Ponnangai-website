@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import {
-  BookOpen,
   ArrowRight,
   Sparkles,
   MessageSquare,
@@ -16,46 +15,23 @@ import './Blog.css';
 const INITIAL_POSTS = 6; // 2 rows of 3 cards
 const LOAD_MORE_STEP = 6; // +2 rows per click
 
-const categories = [
-  'All',
-  'Bulk & Facility',
-  'Floor & Phenyol',
-  'Laundry & Fabric',
-  'Kitchen & Dishwash',
-  'Bathroom & Tiles',
-  'Glass & Surfaces',
-  'Handwash & Hygiene',
-  'Chennai & Wholesale',
-  'Refill & Eco Care',
-  'Comparisons & FAQs',
-];
-
 const Blog = () => {
-  const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(INITIAL_POSTS);
 
   const filteredPosts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return blogPosts.filter((post) => {
-      const matchesCat = selectedCategory === 'All' || post.category === selectedCategory;
-      if (!matchesCat) return false;
-      if (!q) return true;
-      return (
+    if (!q) return blogPosts;
+    return blogPosts.filter(
+      (post) =>
         post.title.toLowerCase().includes(q) ||
         post.excerpt.toLowerCase().includes(q) ||
         post.category.toLowerCase().includes(q)
-      );
-    });
-  }, [selectedCategory, searchQuery]);
+    );
+  }, [searchQuery]);
 
   const visiblePosts = filteredPosts.slice(0, visibleCount);
   const hasMore = visibleCount < filteredPosts.length;
-
-  const handleCategoryChange = (cat) => {
-    setSelectedCategory(cat);
-    setVisibleCount(INITIAL_POSTS);
-  };
 
   const handleSearchChange = (e) => {
     setSearchQuery(e.target.value);
@@ -82,14 +58,6 @@ const Blog = () => {
       {/* Hero Header */}
       <section className="blog-hero">
         <div className="container text-center">
-          <motion.span
-            className="badge-orange mb-2"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            <BookOpen size={14} />
-            <span>{blogPosts.length} Hygiene &amp; Bulk Buying Guides</span>
-          </motion.span>
           <motion.h1
             className="section-title"
             initial={{ opacity: 0, y: 18 }}
@@ -121,22 +89,6 @@ const Blog = () => {
             />
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="blog-filter-row" role="tablist" aria-label="Filter blog articles">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                role="tab"
-                aria-selected={selectedCategory === cat}
-                className={`blog-filter-pill font-mono ${selectedCategory === cat ? 'active' : ''}`}
-                onClick={() => handleCategoryChange(cat)}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
           <p className="blog-results-count font-mono">
             Showing {visiblePosts.length} of {filteredPosts.length} guides
           </p>
@@ -147,17 +99,16 @@ const Blog = () => {
       <section className="container blog-grid-section">
         {visiblePosts.length === 0 ? (
           <div className="blog-empty-state glass-panel">
-            <p>No guides matched &ldquo;{searchQuery}&rdquo;. Try another keyword or reset filters.</p>
+            <p>No guides matched &ldquo;{searchQuery}&rdquo;. Try another keyword.</p>
             <button
               type="button"
               className="btn btn-primary"
               onClick={() => {
                 setSearchQuery('');
-                setSelectedCategory('All');
                 setVisibleCount(INITIAL_POSTS);
               }}
             >
-              Show All {blogPosts.length} Guides
+              Show All Guides
             </button>
           </div>
         ) : (
