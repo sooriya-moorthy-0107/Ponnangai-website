@@ -39,11 +39,23 @@
   <url>
     <loc>https://www.ponnangai.com/blog</loc>
     <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ponnangai.com/blog/choose-5l-bulk-cleaning-liquids-chennai</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.ponnangai.com/reviews</loc>
+    <loc>https://www.ponnangai.com/blog/5l-bulk-cans-vs-retail-bottles-savings</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ponnangai.com/blog/daily-housekeeping-checklist-restaurants-commercial-kitchens</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
