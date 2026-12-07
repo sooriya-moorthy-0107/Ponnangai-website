@@ -67,7 +67,7 @@ const About = () => {
               Ponnangai Enterprises is a dedicated manufacturer of premium housekeeping products based in Chennai, Tamil Nadu. Founded on the promise of relentless quality, we develop industrial-strength cleaning liquids, fabric softeners, handwashes, and floor sanitizers.
             </motion.p>
             <motion.p variants={fadeInUp}>
-              Whether serving domestic homes, healthcare facilities, commercial office buildings, or hospitality chains, our products ensure 100% surface hygiene and zero residue.
+              Whether serving homes, clinics, offices, or hospitality spaces, our products are made for reliable everyday cleaning and a clean, streak-free finish.
             </motion.p>
 
             <motion.div variants={fadeInUp} className="story-features">
@@ -144,7 +144,7 @@ const About = () => {
             >
               <div className="value-icon icon-blue"><Award size={32} /></div>
               <h3>Guaranteed Efficacy</h3>
-              <p>Every bottle undergoes strict quality control checks to deliver 10x stain removal and 99.9% germ eradication.</p>
+              <p>Every batch is checked in-house for consistent thickness, fragrance, and dependable stain-lifting performance.</p>
             </motion.div>
 
             <motion.div 

@@ -15,9 +15,9 @@ const allProducts = [
   { id: 2, name: 'Comfort Blue', img: '/assets/products/S_Comfort_blue.png', category: 'Fabric Softener', desc: 'Long-lasting morning ocean freshness' },
   { id: 3, name: 'Comfort Pink', img: '/assets/products/S_Comfort_pink.png', category: 'Fabric Softener', desc: 'Lush floral bloom fragrance' },
   { id: 4, name: 'Dishwash Gel', img: '/assets/products/S_Dishwash.png', category: 'Kitchen Care', desc: 'Instant grease removal & shine' },
-  { id: 5, name: 'Floor Wash (Pink)', img: '/assets/products/S_Floorwash_pink.png', category: 'Floor Care', desc: 'Kills 99.9% germs with floral scent' },
+  { id: 5, name: 'Floor Wash (Pink)', img: '/assets/products/S_Floorwash_pink.png', category: 'Floor Care', desc: 'Deep floor cleaning with a lasting floral scent' },
   { id: 6, name: 'Floor Wash (Yellow)', img: '/assets/products/S_Floorwash_yellow.png', category: 'Floor Care', desc: 'Citrus lemon fresh shine' },
-  { id: 7, name: 'Toilet Cleaner', img: '/assets/products/S_Toiletcleaner.png', category: 'Sanitation', desc: '10x heavy stain removal power' },
+  { id: 7, name: 'Toilet Cleaner', img: '/assets/products/S_Toiletcleaner.png', category: 'Sanitation', desc: 'Thick gel formula for tough stain removal' },
   { id: 8, name: 'Handwash (Green)', img: '/assets/products/S_Handwash_green.png', category: 'Personal Hygiene', desc: 'Green apple antibacterial moisture' },
   { id: 9, name: 'Handwash (Pink)', img: '/assets/products/S_Handwash_pink.png', category: 'Personal Hygiene', desc: 'Rose floral soft hand protection' },
   { id: 10, name: 'Handwash (Yellow)', img: '/assets/products/S_Handwash_yellow.png', category: 'Personal Hygiene', desc: 'Lemon zesty clean antibacterial' },
@@ -130,7 +130,7 @@ const Home = () => {
               <motion.div variants={fadeInUp} className="hero-trust-row">
                 <div className="trust-item">
                   <CheckCircle2 size={18} className="trust-icon" />
-                  <span>100% Quality Formulated</span>
+                  <span>Quality Tested Batches</span>
                 </div>
                 <div className="trust-item">
                   <CheckCircle2 size={18} className="trust-icon" />
@@ -170,8 +170,8 @@ const Home = () => {
             </div>
             <div className="trust-pill-divider" />
             <div className="trust-pill-item">
-              <span className="utility-label">Certifications</span>
-              <span className="trust-pill-text font-mono">Verified ISO & FSSAI Standards</span>
+              <span className="utility-label">Quality</span>
+              <span className="trust-pill-text font-mono">Batch-Tested Formulations</span>
             </div>
           </motion.div>
         </div>
@@ -212,21 +212,21 @@ const Home = () => {
             <motion.div variants={fadeInUp} whileHover={{ y: -8 }} className="category-card glass-panel shine-sweep">
               <div className="cat-icon-wrapper icon-blue"><Sparkles size={28} /></div>
               <h3>Kitchen Care</h3>
-              <p>Concentrated lemon dishwash gels that cut stubborn grease instantly with zero residue.</p>
+              <p>Concentrated lemon dishwash gels that cut through stubborn oil and rinse clean without leaving film behind.</p>
               <Link to="/products" className="cat-link font-mono">View Range &rarr;</Link>
             </motion.div>
 
             <motion.div variants={fadeInUp} whileHover={{ y: -8 }} className="category-card glass-panel shine-sweep">
               <div className="cat-icon-wrapper icon-orange"><ShieldCheck size={28} /></div>
               <h3>Floor Care</h3>
-              <p>Multi-surface floor disinfectant liquids and industrial sanitizing phenyol for 99.9% germ kill.</p>
+              <p>Multi-surface floor cleaners and industrial phenyol formulated for thorough daily mopping and fresh-smelling spaces.</p>
               <Link to="/products" className="cat-link font-mono">View Range &rarr;</Link>
             </motion.div>
 
             <motion.div variants={fadeInUp} whileHover={{ y: -8 }} className="category-card glass-panel shine-sweep">
               <div className="cat-icon-wrapper icon-blue"><CheckCircle2 size={28} /></div>
               <h3>Hygiene & Sanitation</h3>
-              <p>Antibacterial moisturizing handwashes and 10x power thick gel toilet cleaners.</p>
+              <p>Gentle, moisturizing handwashes and thick gel toilet cleaners built for everyday home and commercial use.</p>
               <Link to="/products" className="cat-link font-mono">View Range &rarr;</Link>
             </motion.div>
 
@@ -392,8 +392,8 @@ const Home = () => {
               dragElastic={0.1}
             >
               <div className="feature-icon icon-blue"><ShieldCheck size={32} /></div>
-              <h3>99.9% Germ Protection</h3>
-              <p>Designed for commercial powerhouses and home hygiene. Eliminates harmful bacteria without harsh residual fumes.</p>
+              <h3>Built for Everyday Hygiene</h3>
+              <p>Formulated for busy commercial spaces and homes alike—cleans deeply without leaving harsh chemical fumes behind.</p>
             </motion.div>
 
             <motion.div 
@@ -421,8 +421,8 @@ const Home = () => {
               <div className="stat-label">Specialized Products</div>
             </motion.div>
             <motion.div className="stat-card" whileHover={{ scale: 1.05 }}>
-              <div className="stat-number font-mono">100%</div>
-              <div className="stat-label">Quality Assured</div>
+              <div className="stat-number font-mono">Batch</div>
+              <div className="stat-label">Quality Checked</div>
             </motion.div>
             <motion.div className="stat-card" whileHover={{ scale: 1.05 }}>
               <div className="stat-number font-mono">5L / Retail</div>
@@ -447,22 +447,22 @@ const Home = () => {
             viewport={{ once: true }}
             variants={fadeInUp}
           >
-            <span className="badge-orange mb-3 font-mono">Client Satisfaction & Trust</span>
+            <span className="badge-orange mb-3 font-mono">Why Businesses &amp; Homes Choose Us</span>
             <h3 style={{ fontSize: '1.85rem', color: 'var(--deep-blue)', marginBottom: '1.25rem', lineHeight: 1.4 }}>
-              &ldquo;Switching to Ponnangai's 5L bulk cans for our hospital facility reduced our housekeeping costs while noticeably improving surface shine and ambient freshness across all wards.&rdquo;
+              Consistent quality, honest factory pricing, and 5L bulk cans built for daily commercial and household cleaning across Chennai.
             </h3>
             <div className="testimonial-author">
-              <h4 style={{ color: 'var(--orange-500)', margin: 0, fontWeight: 700 }}>Facility Operations Director</h4>
-              <p className="font-mono" style={{ color: 'var(--text-muted)', fontSize: '0.85rem', margin: 0 }}>Healthcare & Hospitality Partner, Chennai</p>
+              <h4 style={{ color: 'var(--orange-500)', margin: 0, fontWeight: 700 }}>Ponnangai Enterprises</h4>
+              <p className="font-mono" style={{ color: 'var(--text-muted)', fontSize: '0.85rem', margin: 0 }}>Manufactured in Aynavaram, Chennai</p>
             </div>
 
             <div className="cert-strip-wrapper">
-              <p className="utility-label mb-2" style={{ color: '#E2E8F0' }}>Verified Manufacturing Standards</p>
+              <p className="utility-label mb-2" style={{ color: '#E2E8F0' }}>Our Manufacturing Standards</p>
               <div className="cert-badges-row">
-                <span className="glass-pill cert-pill font-mono"><ShieldCheck size={16} className="icon-orange" /> 100% Quality Formulated</span>
-                <span className="glass-pill cert-pill font-mono"><Factory size={16} className="icon-blue" /> Direct Factory Batch Inspection</span>
-                <span className="glass-pill cert-pill font-mono"><CheckCircle2 size={16} className="icon-orange" /> Eco-Conscious Non-Toxic Safety</span>
-                <span className="glass-pill cert-pill font-mono"><Zap size={16} className="icon-blue" /> High-Grade Raw Materials</span>
+                <span className="glass-pill cert-pill font-mono"><ShieldCheck size={16} className="icon-orange" /> Batch-Tested Quality</span>
+                <span className="glass-pill cert-pill font-mono"><Factory size={16} className="icon-blue" /> Direct Factory Supply</span>
+                <span className="glass-pill cert-pill font-mono"><CheckCircle2 size={16} className="icon-orange" /> Gentle &amp; Surface-Safe</span>
+                <span className="glass-pill cert-pill font-mono"><Zap size={16} className="icon-blue" /> Reliable Raw Materials</span>
               </div>
             </div>
           </motion.div>

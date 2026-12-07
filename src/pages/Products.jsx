@@ -65,7 +65,7 @@ const productsData = [
     name: 'Floor Cleaner (Floral & Citrus)',
     category: 'Floor Care',
     image: '/assets/products/S_Floorwash_pink.png',
-    description: 'Multi-surface floor disinfectant liquid killing 99.9% germs, leaving brilliant shine and fresh scents.',
+    description: 'Multi-surface floor cleaner that lifts daily dirt and grime, leaving a clean shine and lasting floral or citrus freshness.',
     variants: [
       { src: '/assets/products/S_Floorwash_pink.png', label: 'Pink Floral Bottle' },
       { src: '/assets/products/5L_Floowcelaner_pink.png', label: 'Pink Floral 5L Can' },
@@ -94,7 +94,7 @@ const productsData = [
     name: 'Advanced Toilet Cleaner',
     category: 'Hygiene & Sanitation',
     image: '/assets/products/S_Toiletcleaner.png',
-    description: 'Thick power gel clings to surfaces for 10x stain removal, limescale control, and total sanitization.',
+    description: 'Thick gel formula that clings to bowl surfaces to lift tough stains, limescale, and mineral buildup.',
     variants: [
       { src: '/assets/products/S_Toiletcleaner.png', label: 'Standard Bottle' },
       { src: '/assets/products/5L_Toiletcleaner.png', label: '5L Bulk Can' },
