@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowLeft, ArrowRight, Clock, Calendar, MessageSquare, HelpCircle, Package } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, MessageSquare, HelpCircle, Package } from 'lucide-react';
 import { blogPosts } from '../data/blogPosts';
 import NotFound from './NotFound';
 import './Blog.css';
@@ -13,7 +13,10 @@ const BlogPost = () => {
     return <NotFound />;
   }
 
-  const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug);
+  const relatedPosts = [
+    ...blogPosts.filter((p) => p.slug !== post.slug && p.category === post.category),
+    ...blogPosts.filter((p) => p.slug !== post.slug && p.category !== post.category),
+  ].slice(0, 4);
   const canonicalUrl = `https://www.ponnangai.com/blog/${post.slug}`;
 
   const articleSchema = {
@@ -22,8 +25,6 @@ const BlogPost = () => {
     headline: post.title,
     description: post.metaDescription,
     image: `https://www.ponnangai.com${post.coverImage}`,
-    datePublished: post.publishedDate,
-    dateModified: post.publishedDate,
     author: {
       '@type': 'Organization',
       name: 'Ponnangai Enterprises',
@@ -78,10 +79,6 @@ const BlogPost = () => {
           <div className="blog-card-meta font-mono">
             <span className="badge-orange">{post.category}</span>
             <span className="blog-read-time">
-              <Calendar size={14} />
-              {post.publishedDate}
-            </span>
-            <span className="blog-read-time">
               <Clock size={14} />
               {post.readTime}
             </span>
@@ -94,20 +91,6 @@ const BlogPost = () => {
         <div className="blog-article-hero-card glass-panel">
           <img src={post.coverImage} alt={post.coverAlt} />
         </div>
-
-        {/* Quick Reference / Dilution Table */}
-        <section className="blog-quick-table glass-panel">
-          <h2 className="font-mono">Quick Reference Guide</h2>
-          <div className="quick-rows">
-            {post.highlights.map((row, idx) => (
-              <div key={idx} className="quick-row">
-                <div className="quick-label">{row.label}</div>
-                <div className="quick-ratio font-mono">{row.ratio}</div>
-                <div className="quick-best">{row.bestFor}</div>
-              </div>
-            ))}
-          </div>
-        </section>
 
         {/* Article Sections */}
         <div className="blog-article-body">
